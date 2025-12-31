@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy New 2026 Year Group Chat 🎉</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+        content="A whimsical, animated New‑Year page with English/Korean toggle, confetti, quotes and a party mode.">
+  <!-- Open Graph (preview when the link is shared) -->
+  <meta property="og:title" content="Happy New 2026 Year Group Chat 🎉">
+  <meta property="og:description"
+        content="Wholesome New‑Year vibes, quotes, confetti and a language toggle.">
+  <meta property="og:image" content="https://i.imgur.com/6ccgUQI.png">
+  <meta property="og:url" content="https://YOUR-PROJECT.vercel.app/">
+  <meta property="og:type" content="website">
+
+  <!-- Fonts (Inter for English, Noto Sans KR for Korean) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+KR:wght@400;600&display=swap"
+        rel="stylesheet">
+
+  <!-- Swiper carousel (quotes) -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"/>
+
+  <style>
+    /* -------------------------------------------------
+       BASIC RESET & CSS VARIABLES
+    ------------------------------------------------- */
+    *,*::before,*::after{box-sizing:border-box;}
+    html{font-size:16px;}
+    body{
+      margin:0;
+      font-family:'Inter','Noto Sans KR',sans-serif;
+      background:radial-gradient(circle at 20% 20%,#ffefba,#ffe0e0);
+      color:#222;
+      overflow-x:hidden;
+      --bg:#fff;
+      --fg:#222;
+      --accent:#ff6b81;
+      --card-bg:#fff;
+      --card-shadow:rgba(0,0,0,.07);
+      transition:background .3s,color .3s;
+    }
+    body[data-theme="dark"]{
+      --bg:#121212;--fg:#eaeaea;--card-bg:#1e1e1e;
+      --card-shadow:rgba(0,0,0,.4);background:#0a0a0a;color:var(--fg);
+    }
+    a{color:var(--accent);}
+    img{max-width:100%;display:block;}
+
+    /* -------------------------------------------------
+       STARFIELD BACKGROUND (very subtle)
+    ------------------------------------------------- */
+    body::before{
+      content:"";
+      position:fixed;inset:0;
+      background:url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+      opacity:.15;pointer-events:none;z-index:-2;
+    }
+
+    /* -------------------------------------------------
+       HEADER & NAV
+    ------------------------------------------------- */
+    header{
+      position:sticky;top:0;z-index:10;
+      background:var(--bg);padding:0.8rem 1rem;
+      display:flex;justify-content:space-between;align-items:center;
+      box-shadow:0 2px 4px var(--card-shadow);
+    }
+    .logo{font-weight:600;font-size:1.2rem;color:var(--accent);text-decoration:none;}
+    nav a{
+      margin:0 0.6rem;font-weight:500;text-decoration:none;color:var(--fg);
+    }
+    nav a:hover{color:var(--accent);}
+    .toggles{display:flex;gap:0.8rem;align-items:center;}
+
+    /* toggle style – used for theme & language */
+    .toggle{
+      -webkit-appearance:none;appearance:none;
+      width:3rem;height:1.6rem;background:#ccc;
+      border-radius:1rem;position:relative;cursor:pointer;
+    }
+    .toggle:checked{background:var(--accent);}
+    .toggle::before{
+      content:"";position:absolute;top:0.1rem;left:0.1rem;
+      width:1.4rem;height:1.4rem;background:#fff;
+      border-radius:50%;transition:.2s;
+    }
+    .toggle:checked::before{left:1.5rem;}
+    .toggle-label{font-size:0.9rem;vertical-align:middle;}
+
+    /* -------------------------------------------------
+       HERO SECTION
+    ------------------------------------------------- */
+    .hero{
+      text-align:center;max-width:900px;margin:3rem auto 2rem;padding:0 1rem;
+    }
+    .hero h1{
+      font-size:3rem;margin:0.2rem;
+      background:linear-gradient(90deg,var(--accent),#ffb199);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      line-height:1.2;
+    }
+    .hero .sub{
+      font-size:1.2rem;margin-top:0.6rem;color:var(--fg);
+    }
+    .hero .heart{
+      display:inline-block;font-size:2rem;animation:beat 1s infinite;margin:0 0.1rem;
+    }
+    @keyframes beat{0%,100%{transform:scale(1);}50%{transform:scale(1.3);} }
+
+    /* -------------------------------------------------
+       SWIPER QUOTE CAROUSEL
+    ------------------------------------------------- */
+    .swiper{
+      width:100%;max-width:720px;padding:1rem;margin:0 auto 3rem;
+    }
+    .swiper-slide{
+      background:var(--card-bg);border-radius:12px;
+      box-shadow:0 4px 12px var(--card-shadow);padding:1.5rem;text-align:center;
+    }
+    .swiper-slide .quote{font-size:1rem;line-height:1.5;}
+    .swiper-slide .author{margin-top:0.8rem;font-size:0.85rem;color:#777;}
+
+    /* -------------------------------------------------
+       CARD GRID
+    ------------------------------------------------- */
+    .card-grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:1.5rem;max-width:1200px;margin:0 auto 3rem;padding:0 1rem;
+    }
+    .card{
+      background:var(--card-bg);border-radius:12px;
+      box-shadow:0 4px 12px var(--card-shadow);padding:1.5rem;
+      position:relative;overflow:hidden;transition:transform .2s;
+    }
+    .card:hover{transform:translateY(-4px);}
+    .card::after{
+      content:"❤️";position:absolute;top:-1rem;right:-1rem;
+      font-size:4rem;opacity:.07;transform:rotate(20deg);
+    }
+    .card .quote{font-size:0.96rem;line-height:1.5;}
+    .card .author{margin-top:.5rem;font-size:0.85rem;color:#777;text-align:right;}
+
+    /* -------------------------------------------------
+       ACTIONS (Party button)
+    ------------------------------------------------- */
+    .actions{text-align:center;margin:2rem 0;}
+    .btn{
+      background:var(--accent);color:#fff;border:none;
+      border-radius:8px;padding:.8rem 1.6rem;font-size:1rem;
+      cursor:pointer;margin:0 .5rem;transition:background .2s;
+    }
+    .btn:hover{background:#ff5270;}
+
+    /* -------------------------------------------------
+       TO‑TOP BUTTON
+    ------------------------------------------------- */
+    .to-top{
+      position:fixed;bottom:1.5rem;right:1.5rem;
+      background:var(--accent);color:#fff;border:none;
+      border-radius:50%;width:3rem;height:3rem;font-size:1.5rem;
+      cursor:pointer;opacity:.8;transition:opacity .2s;
+    }
+    .to-top:hover{opacity:1;}
+
+    /* -------------------------------------------------
+       FOOTER / CREDITS
+    ------------------------------------------------- */
+    footer{
+      background:var(--bg);text-align:center;padding:2rem 1rem;
+      font-size:0.9rem;color:#777;border-top:1px solid #eee;
+    }
+    footer a{color:var(--accent);text-decoration:none;}
+  </style>
+</head>
+<body data-theme="light" class="lang-ko">
+
+  <!-- ====================== HEADER ====================== -->
+  <header>
+    <a href="#" class="logo">🎊 2026</a>
+    <nav>
+      <a href="#hero">Home</a>
+      <a href="#quotes">Quotes</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="toggles">
+      <!-- Dark / Light -->
+      <input type="checkbox" id="themeToggle" class="toggle">
+      <label for="themeToggle" class="toggle-label">Dark</label>
+
+      <!-- Language EN/KR -->
+      <input type="checkbox" id="langToggle" class="toggle">
+      <label for="langToggle" class="toggle-label">EN</label>
+    </div>
+  </header>
+
+  <!-- ====================== HERO ====================== -->
+  <section id="hero" class="hero">
+    <h1>
+      <span class="ko">2026년 새해 복 많이 받으세요 🎉</span>
+      <span class="en">Happy New 2026 Year 🎉</span>
+    </h1>
+    <p class="sub">
+      <span class="ko">사랑과 행운, 웃음이 가득한 한 해가 되길 바랍니다!</span>
+      <span class="en">Wishing you love, luck and endless smiles!</span>
+      <span class="heart">❤️</span><span class="heart">💖</span><span class="heart">💞</span>
+    </p>
+    <!-- Countdown removed per request -->
+  </section>
+
+  <!-- ====================== QUOTE CAROUSEL ====================== -->
+  <section id="quotes" class="swiper mySwiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide">
+        <p class="quote"><span class="en">“A new beginning always brings a touch of magic.”</span><br>
+           <span class="ko">“새로운 시작은 언제나 설레임을 가져다줍니다.”</span></p>
+        <p class="author">— Anonymous</p>
+      </div>
+      <div class="swiper-slide">
+        <p class="quote"><span class="en">“The greatest luck starts when you believe in yourself.”</span><br>
+           <span class="ko">“가장 큰 행운은 스스로를 믿는 것에서 시작됩니다.”</span></p>
+        <p class="author">— Wise Words</p>
+      </div>
+      <div class="swiper-slide">
+        <p class="quote"><span class="en">“May this year be a canvas for your brightest dreams.”</span><br>
+           <span class="ko">“올해는 당신의 가장 빛나는 꿈을 위한 캔버스가 되길 바랍니다.”</span></p>
+        <p class="author">— Dreamer</p>
+      </div>
+      <div class="swiper-slide">
+        <p class="quote"><span class="en">“Happiness grows when it’s shared.”</span><br>
+           <span class="ko">“행복은 나눌 때 더 크게 자라납니다.”</span></p>
+        <p class="author">— Kindness</p>
+      </div>
+      <div class="swiper-slide">
+        <p class="quote"><span class="en">“Every sunrise is a fresh chance to be joyful.”</span><br>
+           <span class="ko">“매일 아침은 기쁨을 가질 새로운 기회입니다.”</span></p>
+        <p class="author">— Sunrise</p>
+      </div>
+    </div>
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+  </section>
+
+  <!-- ====================== CARD GRID ====================== -->
+  <section class="card-grid">
+    <div class="card">
+      <p class="quote"><span class="en">“Dream big, act bigger.”</span><br>
+         <span class="ko">“크게 꿈꾸고, 그보다 크게 행동하세요.”</span></p>
+      <p class="author">— Motivation</p>
+    </div>
+    <div class="card">
+      <p class="quote"><span class="en">“Every little kindness lights up the world.”</span><br>
+         <span class="ko">“작은 친절 하나가 세상을 밝게 합니다.”</span></p>
+      <p class="author">— Light</p>
+    </div>
+    <div class="card">
+      <p class="quote"><span class="en">“2026: the year we turn wishes into reality.”</span><br>
+         <span class="ko">“2026년, 소원을 현실로 만드는 해.”</span></p>
+      <p class="author">— Vision</p>
+    </div>
+    <div class="card">
+      <p class="quote"><span class="en">“Your smile is the best costume for the new year.”</span><br>
+         <span class="ko">“당신의 미소가 새해 최고의 복장입니다.”</span></p>
+      <p class="author">— Style</p>
+    </div>
+    <div class="card">
+      <p class="quote"><span class="en">“Let’s fill 2026 with stories worth retelling.”</span><br>
+         <span class="ko">“2026년을 나눌 이야기가 가득한 해로 만들자.”</span></p>
+      <p class="author">— Storyteller</p>
+    </div>
+    <div class="card">
+      <p class="quote"><span class="en">“Cheers to fresh starts and endless possibilities.”</span><br>
+         <span class="ko">“새로운 시작과 무한한 가능성에 건배!”</span></p>
+      <p class="author">— Toast</p>
+    </div>
+  </section>
+
+  <!-- ====================== ACTIONS ====================== -->
+  <div class="actions">
+    <button class="btn" id="partyBtn">🎉 Party Mode</button>
+  </div>
+
+  <!-- ====================== TO‑TOP BUTTON ====================== -->
+  <button class="to-top" id="toTopBtn" title="Back to top">⬆️</button>
+
+  <!-- ====================== FOOTER ====================== -->
+  <footer id="about">
+    <p>made bye <strong>yerin</strong> with love 2025 – all copyrights reserved</p>
+    <p>Feel free to <a href="mailto:yourmail@example.com">email me</a> with suggestions.</p>
+  </footer>
+
+  <!-- -------------------------------------------------
+       EXTERNAL LIBRARIES (CDN)
+  ------------------------------------------------- -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+
+  <!-- -------------------------------------------------
+       MAIN SCRIPT (language/theme toggles, confetti, carousel,
+       party mode, scroll‑to‑top)
+  ------------------------------------------------- -->
+  <script>
+    /* -------------------------------------------------
+       Language toggle (EN / KR)
+    ------------------------------------------------- */
+    const langToggle = document.getElementById('langToggle');
+    const body = document.body;
+    const setLang = (english) => {
+      body.classList.toggle('lang-en', english);
+      body.classList.toggle('lang-ko', !english);
+    };
+    // default is Korean (class already set)
+    langToggle.addEventListener('change', () => setLang(langToggle.checked));
+
+    /* -------------------------------------------------
+       Light / dark theme toggle
+    ------------------------------------------------- */
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('change', () => {
+      document.body.dataset.theme = themeToggle.checked ? 'dark' : 'light';
+    });
+
+    /* -------------------------------------------------
+       Swiper (quotes carousel)
+    ------------------------------------------------- */
+    const swiper = new Swiper('.mySwiper', {
+      loop:true,
+      pagination:{ el: '.swiper-pagination', clickable:true },
+      navigation:{ nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+      autoplay:{ delay:5000, disableOnInteraction:false },
+    });
+
+    /* -------------------------------------------------
+       Confetti (initial burst + Party Mode)
+    ------------------------------------------------- */
+    const launchConfetti = (opts = {}) => {
+      confetti(Object.assign({
+        particleCount:80,
+        spread:120,
+        origin:{ y:0.6 },
+        colors:['#ff6b81','#ffb199','#ffd1c1']
+      }, opts));
+    };
+    // quick burst on page load
+    window.addEventListener('load', () => launchConfetti({delay:0,startVelocity:30}));
+
+    // Party button → longer burst + some heart particles
+    const partyBtn = document.getElementById('partyBtn');
+    partyBtn.addEventListener('click', () => {
+      launchConfetti({particleCount:150, spread:160, startVelocity:45});
+      for(let i=0;i<5;i++){
+        confetti({
+          particleCount:30,
+          spread:180,
+          startVelocity:30,
+          decay:0.95,
+          scalar:1.2,
+          shapes:['heart'],
+          colors:['#ff6b81'],
+          origin:{ x:Math.random(), y:0.6 }
+        });
+      }
+    });
+
+    /* -------------------------------------------------
+       Scroll‑to‑top button
+    ------------------------------------------------- */
+    const toTopBtn = document.getElementById('toTopBtn');
+    toTopBtn.addEventListener('click', () => {
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+    window.addEventListener('scroll', () => {
+      toTopBtn.style.display = (window.scrollY > 300) ? 'block' : 'none';
+    });
+    // hide initially
+    toTopBtn.style.display = 'none';
+  </script>
+</body>
+</html>
